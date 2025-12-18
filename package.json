@@ -1,0 +1,34 @@
+{
+  "name": "programmer-toolkit-v4",
+  "version": "4.0.0",
+  "description": "Koleksi lengkap utility functions v4.0 dengan fitur Quantum, IoT, AR/VR & Edge Computing",
+  "main": "js-utils-v4/quantum-simulator.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "utility",
+    "helper",
+    "toolkit",
+    "javascript",
+    "typescript",
+    "php",
+    "quantum",
+    "iot",
+    "arvr",
+    "edge-computing",
+    "futuristic"
+  ],
+  "author": "Afdhal - DHA Production",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dhall-afdhal/programmer-toolkit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dhall-afdhal/programmer-toolkit/issues"
+  },
+  "homepage": "https://github.com/dhall-afdhal/programmer-toolkit#readme"
+}
+

@@ -1,0 +1,39 @@
+{
+  "name": "programmer-toolkit/v4",
+  "description": "PHP Utility Functions v4.0 - Quantum, IoT, AR/VR & Edge Computing",
+  "type": "library",
+  "license": "MIT",
+  "keywords": [
+    "php",
+    "utility",
+    "helper",
+    "toolkit",
+    "quantum",
+    "iot",
+    "arvr",
+    "edge-computing"
+  ],
+  "authors": [
+    {
+      "name": "Afdhal",
+      "email": "toolkit@example.com",
+      "homepage": "https://github.com/dhall-afdhal",
+      "role": "Developer"
+    },
+    {
+      "name": "DHA Production",
+      "role": "Organization"
+    }
+  ],
+  "require": {
+    "php": ">=7.4"
+  },
+  "autoload": {
+    "psr-4": {
+      "Toolkit\\": "php-utils-v4/"
+    }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}
+

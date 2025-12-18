@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Manager Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .example {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #218838;
+        }
+        .sensor-data {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .sensor-card {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🏠 IoT Manager Examples</h1>
+
+    <div class="example">
+        <h2>1. Register Device</h2>
+        <button onclick="registerDevice()">Register Temperature Sensor</button>
+        <pre id="device-result"></pre>
+    </div>
+
+    <div class="example">
+        <h2>2. Read Sensor Data</h2>
+        <button onclick="readSensor()">Read Temperature</button>
+        <button onclick="readMultipleSensors()">Read All Sensors</button>
+        <div id="sensor-result"></div>
+    </div>
+
+    <div class="example">
+        <h2>3. Analyze Sensor Data</h2>
+        <button onclick="analyzeData()">Analyze Data</button>
+        <pre id="analysis-result"></pre>
+    </div>
+
+    <div class="example">
+        <h2>4. Control Device</h2>
+        <button onclick="turnOn()">Turn On</button>
+        <button onclick="turnOff()">Turn Off</button>
+        <pre id="control-result"></pre>
+    </div>
+
+    <script type="module">
+        import { IoTManager } from '../js-utils-v4/iot-manager.js';
+
+        const iot = new IoTManager();
+
+        // Register device on load
+        iot.registerDevice('sensor-001', {
+            name: 'Temperature Sensor',
+            type: 'sensor',
+            capabilities: ['temperature', 'humidity']
+        });
+
+        window.registerDevice = function() {
+            const device = iot.registerDevice('sensor-002', {
+                name: 'Humidity Sensor',
+                type: 'sensor',
+                capabilities: ['humidity']
+            });
+            document.getElementById('device-result').textContent = JSON.stringify(device, null, 2);
+        };
+
+        window.readSensor = function() {
+            const data = iot.readSensorData('sensor-001', 'temperature');
+            document.getElementById('sensor-result').innerHTML = `
+                <div class="sensor-card">
+                    <strong>Temperature:</strong> ${data.value} ${data.unit}<br>
+                    <small>Time: ${new Date(data.timestamp).toLocaleTimeString()}</small>
+                </div>
+            `;
+        };
+
+        window.readMultipleSensors = function() {
+            const temp = iot.readSensorData('sensor-001', 'temperature');
+            const humidity = iot.readSensorData('sensor-001', 'humidity');
+            
+            document.getElementById('sensor-result').innerHTML = `
+                <div class="sensor-data">
+                    <div class="sensor-card">
+                        <strong>Temperature:</strong> ${temp.value} ${temp.unit}
+                    </div>
+                    <div class="sensor-card">
+                        <strong>Humidity:</strong> ${humidity.value} ${humidity.unit}
+                    </div>
+                </div>
+            `;
+        };
+
+        window.analyzeData = function() {
+            // Read multiple data points
+            for (let i = 0; i < 10; i++) {
+                iot.readSensorData('sensor-001', 'temperature');
+            }
+            
+            const analysis = iot.analyzeSensorData('sensor-001');
+            document.getElementById('analysis-result').textContent = JSON.stringify(analysis, null, 2);
+        };
+
+        window.turnOn = function() {
+            iot.controlDevice('sensor-001', 'on');
+            const status = iot.getDeviceStatus('sensor-001');
+            document.getElementById('control-result').textContent = JSON.stringify(status, null, 2);
+        };
+
+        window.turnOff = function() {
+            iot.controlDevice('sensor-001', 'off');
+            const status = iot.getDeviceStatus('sensor-001');
+            document.getElementById('control-result').textContent = JSON.stringify(status, null, 2);
+        };
+    </script>
+</body>
+</html>
+
